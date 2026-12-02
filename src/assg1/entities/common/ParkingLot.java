@@ -18,6 +18,10 @@ public class ParkingLot {
         }
     }
 
+    public ParkingLot(ParkingSpot... parkingSpots) {
+        this.parkingSpots = parkingSpots.clone();
+    }
+
     public ParkingSpot[] getParkingSpots() {
         return parkingSpots;
     }

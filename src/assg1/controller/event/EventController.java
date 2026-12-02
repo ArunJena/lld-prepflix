@@ -27,14 +27,21 @@ public class EventController {
     private final Map<String, Hall> hallIdToHallHM = new HashMap<>();
     private final Map<String, Seat> seatIdToSeatHM = new HashMap<>();
     private final Map<String, Event> eventIdToEventHM = new HashMap<>();
-    private final InMemoryShowRepositories shows = new InMemoryShowRepositories();
+    private final InMemoryShowRepositories shows = new InMemoryShowRepositories(); // same repository pattern can be followed for all other hashmaps
 
     public String createHall(User user) {
+        return createHall(user, 10, 26);
+    }
+
+    public String createHall(User user, int rows, int seatsPerRow) {
         requireRole(user, USER_TYPE.OPERATOR);
+        if (rows < 1 || seatsPerRow < 1 || seatsPerRow > 26) {
+            throw new IllegalArgumentException("Specify at least one row and 1 to 26 seats per row");
+        }
         String hallId = UUID.randomUUID().toString();
-        List<Seat> seats = new ArrayList<>(260);
-        for (int row = 1; row <= 10; row++) {
-            for (char column = 'A'; column <= 'Z'; column++) {
+        List<Seat> seats = new ArrayList<>();
+        for (int row = 1; row <= rows; row++) {
+            for (char column = 'A'; column < 'A' + seatsPerRow; column++) {
                 String seatNumber = row + String.valueOf(column);
                 String seatId = seatId(hallId, seatNumber);
                 Seat seat = new Seat(seatId, seatNumber, hallId, null, false);
