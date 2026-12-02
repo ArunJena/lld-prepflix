@@ -29,4 +29,8 @@ public class Venue {
     public void setHalls(List<Hall> halls) {
         this.halls = halls;
     }
+
+    public void setParkingLot(ParkingLot parkingLot){
+        this.parkingLot = parkingLot;
+    }
 }

@@ -8,6 +8,11 @@ public class FirstAvailableSpotSelectionStrategy implements ISpotSelectionStrate
 
     @Override
     public ParkingSpot findSpot(ParkingLot parkingLot, VEHICLE_TYPE vehicleType) {
-        return parkingLot.getParkingSpots()[0];
+        for (ParkingSpot spot : parkingLot.getParkingSpots()) {
+            if (spot != null && !spot.isOccupied() && spot.getType() == vehicleType) {
+                return spot;
+            }
+        }
+        return null;
     }
 }

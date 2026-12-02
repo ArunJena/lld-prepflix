@@ -1,11 +1,12 @@
 package assg1.eventManagement.entities;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Event {
     String id;
     String name;
-    List<Show> shows;
+    List<Show> shows = new ArrayList<>();
 
     public List<Show> getShows() {
         return shows;

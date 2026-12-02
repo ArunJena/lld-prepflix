@@ -7,6 +7,7 @@ import java.util.Set;
 
 public class Show {
     private String id;
+    private final String name;
     private String venueId;
     private String hallId;
     private String eventId;
@@ -15,8 +16,10 @@ public class Show {
     private Set<String> bookedSeatNumbers = new HashSet<>();
     private HashMap<String, String> seatNumberToUserIdHashMap = new HashMap<>();
 
-    public Show(String id, String venueId, String hallId, String eventId, Instant startTime, Instant endTime, Set<String> bookedSeatNumbers) {
+    public Show(String id, String name, String venueId, String hallId, String eventId,
+                Instant startTime, Instant endTime, Set<String> bookedSeatNumbers) {
         this.id = id;
+        this.name = name;
         this.venueId = venueId;
         this.hallId = hallId;
         this.eventId = eventId;
@@ -27,6 +30,10 @@ public class Show {
 
     public String getId() {
         return id;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public void setId(String id) {

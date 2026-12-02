@@ -29,7 +29,7 @@ public class User {
         this.name = name;
     }
 
-    public USER_TYPE userType() {
+    public USER_TYPE getUserType() {
         return userType;
     }
 

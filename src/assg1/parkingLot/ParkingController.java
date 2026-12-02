@@ -1,6 +1,7 @@
 package assg1.parkingLot;
 
 import assg1.common.entities.ParkingLot;
+import assg1.common.repositories.InMemoryParkingLotRepository;
 import assg1.parkingLot.entities.ParkingSpot;
 import assg1.parkingLot.entities.ParkingTicket;
 import assg1.parkingLot.parkingStrategy.ISpotSelectionStrategy;
@@ -8,54 +9,67 @@ import assg1.parkingLot.parkingStrategy.ISpotSelectionStrategy;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public class ParkingController {
-    private ParkingLot parkingLot = new ParkingLot();
+    private final Map<String, ActiveParking> activeParkingByVehicle = new HashMap<>();
+    private final InMemoryParkingLotRepository parkingLots = InMemoryParkingLotRepository.getInstance();
+    private final ISpotSelectionStrategy spotSelectionStrategy;
 
-    private HashMap<String, ParkingTicket> ticketIdToParkingTicket = new HashMap<>();
-    private HashMap<String, String> vehicleNumberToTicketId = new HashMap<>();
-    private ISpotSelectionStrategy spotSelectionStrategy;
-
-    public ParkingController(ISpotSelectionStrategy spotSelectionStrategy){
+    public ParkingController(ISpotSelectionStrategy spotSelectionStrategy) {
         this.spotSelectionStrategy = spotSelectionStrategy;
     }
 
-
-    private long calculatePrice(ParkingTicket ticket){
-        if(ticket.getExitTime() == null) return -1;
-
-        Duration duration = Duration.between(ticket.getEntryTime(), ticket.getExitTime());
-        long hours = duration.toSeconds();
-        System.out.println("Total hours spent: "+hours);
-
-        long price = -1;
-        switch (ticket.getType()){
-            case VEHICLE_TYPE.TWO_WHEELER -> price = Config.TWO_WHEELER_PER_HOUR_PRICE * hours;
-            case VEHICLE_TYPE.FOUR_WHEELER -> price = Config.FOUR_WHEELER_PER_HOUR_PRICE * hours;
+    public ParkingTicket entry(String venueId, String vehicleNumber) {
+        if (vehicleNumber == null || vehicleNumber.isBlank()) {
+            throw new IllegalArgumentException("Vehicle number is required");
         }
-        return price;
+        if (activeParkingByVehicle.containsKey(vehicleNumber)) {
+            throw new IllegalStateException("Vehicle is already parked: " + vehicleNumber);
+        }
+
+        ParkingLot parkingLot = parkingLots.findByVenueId(venueId);
+        if (parkingLot == null) {
+            throw new IllegalArgumentException("No parking lot for venue: " + venueId);
+        }
+
+        VEHICLE_TYPE vehicleType = VEHICLE_TYPE.FOUR_WHEELER;
+        ParkingSpot spot = spotSelectionStrategy.findSpot(parkingLot, vehicleType);
+        if (spot == null) {
+            throw new IllegalStateException("No compatible parking spot available");
+        }
+
+        ParkingTicket ticket = new ParkingTicket(UUID.randomUUID().toString(), vehicleType,
+                Instant.now(), null, spot.getId(), vehicleNumber);
+        spot.setOccupied(true);
+        activeParkingByVehicle.put(vehicleNumber, new ActiveParking(ticket, spot));
+        return ticket;
     }
 
+    public long exit(String vehicleNumber) {
+        ActiveParking parking = activeParkingByVehicle.get(vehicleNumber);
+        if (parking == null) {
+            throw new IllegalStateException("No active ticket for vehicle: " + vehicleNumber);
+        }
 
-    public String entry(String vehicleNumber, VEHICLE_TYPE vehicleType){
-        //find available spot
-        ParkingSpot parkingSpot = spotSelectionStrategy.findSpot(parkingLot, vehicleType);
+        ParkingTicket ticket = parking.ticket();
+        Instant exitTime = Instant.now();
+        Duration duration = Duration.between(ticket.getEntryTime(), exitTime);
+        long hours = duration.toHours();
+        if (!duration.minusHours(hours).isZero()) {
+            hours++;
+        }
+        long hourlyRate = switch (ticket.getType()) {
+            case TWO_WHEELER -> Config.TWO_WHEELER_PER_HOUR_PRICE;
+            case FOUR_WHEELER -> Config.FOUR_WHEELER_PER_HOUR_PRICE;
+        };
 
-        ParkingTicket parkingTicket = new ParkingTicket(vehicleNumber + parkingSpot.getId(), vehicleType, Instant.now(), null, parkingSpot.getId(), vehicleNumber);
-        ticketIdToParkingTicket.put(parkingTicket.getId(), parkingTicket);
-        vehicleNumberToTicketId.put(vehicleNumber, parkingTicket.getId());
-        System.out.println("Entry vehicle:"+vehicleNumber+", with ticket id: "+parkingTicket.getId());
-        return parkingTicket.getId();
+        ticket.setExitTime(exitTime);
+        parking.spot().setOccupied(false);
+        activeParkingByVehicle.remove(vehicleNumber);
+        return hours * hourlyRate;
     }
 
-    public long exit(String vehicleNumber){
-        ParkingTicket ticket = ticketIdToParkingTicket.get(vehicleNumberToTicketId.get(vehicleNumber));
-        ticket.setExitTime(Instant.now());
-
-        long price = calculatePrice(ticket);
-        ticketIdToParkingTicket.remove(ticket.getId());
-        vehicleNumberToTicketId.remove(vehicleNumber);
-
-        return price;
-    }
+    private record ActiveParking(ParkingTicket ticket, ParkingSpot spot) {}
 }
