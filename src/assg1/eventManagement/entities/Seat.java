@@ -1,4 +1,4 @@
-package EventManagement.entities;
+package assg1.eventManagement.entities;
 
 public class Seat {
     private String id;

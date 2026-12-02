@@ -1,4 +1,4 @@
-package EventManagement.entities;
+package assg1.common.entities;
 
 public class User {
     private String id;

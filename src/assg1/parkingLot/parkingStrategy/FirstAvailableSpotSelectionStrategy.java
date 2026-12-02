@@ -1,10 +1,8 @@
-package parkingLot.parkingStrategy;
+package assg1.parkingLot.parkingStrategy;
 
-import parkingLot.ParkingLot;
-import parkingLot.ParkingSpot;
-import parkingLot.VEHICLE_TYPE;
-
-import java.util.Optional;
+import assg1.parkingLot.entities.ParkingLot;
+import assg1.parkingLot.entities.ParkingSpot;
+import assg1.parkingLot.VEHICLE_TYPE;
 
 public class FirstAvailableSpotSelectionStrategy implements ISpotSelectionStrategy{
 

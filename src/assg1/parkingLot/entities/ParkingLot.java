@@ -1,4 +1,7 @@
-package parkingLot;
+package assg1.parkingLot.entities;
+
+import assg1.parkingLot.Config;
+import assg1.parkingLot.VEHICLE_TYPE;
 
 public class ParkingLot {
     private ParkingSpot[] parkingSpots;

@@ -1,6 +1,9 @@
-package parkingLot;
+package assg1.parkingLot;
 
-import parkingLot.parkingStrategy.ISpotSelectionStrategy;
+import assg1.parkingLot.entities.ParkingLot;
+import assg1.parkingLot.entities.ParkingSpot;
+import assg1.parkingLot.entities.ParkingTicket;
+import assg1.parkingLot.parkingStrategy.ISpotSelectionStrategy;
 
 import java.time.Duration;
 import java.time.Instant;

@@ -1,8 +1,8 @@
-package EventManagement;
+package assg1.eventManagement;
 
-import EventManagement.entities.Event;
-import EventManagement.entities.Show;
-import EventManagement.entities.User;
+import assg1.eventManagement.entities.Event;
+import assg1.eventManagement.entities.Show;
+import assg1.common.entities.User;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;

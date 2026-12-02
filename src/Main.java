@@ -1,10 +1,4 @@
-import EventManagement.EventController;
-import EventManagement.EventModuleDemo;
-import EventManagement.entities.Event;
-import EventManagement.entities.User;
-import parkingLot.ParkingController;
-import parkingLot.VEHICLE_TYPE;
-import parkingLot.parkingStrategy.FirstAvailableSpotSelectionStrategy;
+import assg1.eventManagement.EventModuleDemo;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.

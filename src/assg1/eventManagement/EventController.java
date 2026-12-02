@@ -1,7 +1,8 @@
-package EventManagement;
+package assg1.eventManagement;
 
-import EventManagement.entities.*;
-import EventManagement.repositories.InMemoryShowRepositories;
+import assg1.common.entities.User;
+import assg1.eventManagement.entities.*;
+import assg1.eventManagement.repositories.InMemoryShowRepositories;
 
 import java.time.Instant;
 import java.util.*;

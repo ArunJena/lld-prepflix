@@ -1,6 +1,6 @@
-package EventManagement.repositories;
+package assg1.eventManagement.repositories;
 
-import EventManagement.entities.Show;
+import assg1.eventManagement.entities.Show;
 
 import java.util.List;
 import java.util.Optional;

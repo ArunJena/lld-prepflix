@@ -1,4 +1,4 @@
-package parkingLot;
+package assg1.parkingLot;
 
 public final class Config {
     public static final int TWO_WHEELER_SPOTS = 100;

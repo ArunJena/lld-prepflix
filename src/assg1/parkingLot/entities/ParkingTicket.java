@@ -1,4 +1,6 @@
-package parkingLot;
+package assg1.parkingLot.entities;
+
+import assg1.parkingLot.VEHICLE_TYPE;
 
 import java.time.Instant;
 

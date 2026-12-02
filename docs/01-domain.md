@@ -4,7 +4,7 @@
 |---|--------------------------------------------------------------------------------------------------|
 | Organiser | Create event, publish show [hall, startTime,endTime].                                            |
 | Attendee | Browse shows [filters: date, time, name], select show, reserve seats. Park vehicle.              |
-| Venue operator | Create venues:halls:seats. Create:parkingLot. |
+| Venue operator | Create venues:halls:seats. Create:assg1.parkingLot. |
 
 # EventHub domain out of scope
 - Payments for event booking and parking.
