@@ -9,14 +9,17 @@ public class ParkingTicket {
     private VEHICLE_TYPE type;
     private Instant entryTime;
     private Instant exitTime;
-    private String spotId;
+    private final String venueId;
+    private final String spotId;
     private String vehicleId;
 
-    public ParkingTicket(String id, VEHICLE_TYPE type, Instant entryTime, Instant exitTime, String spotId, String vehicleId) {
+    public ParkingTicket(String id, VEHICLE_TYPE type, Instant entryTime, Instant exitTime,
+                         String venueId, String spotId, String vehicleId) {
         this.id = id;
         this.type = type;
         this.entryTime = entryTime;
         this.exitTime = exitTime;
+        this.venueId = venueId;
         this.spotId = spotId;
         this.vehicleId = vehicleId;
     }
@@ -53,12 +56,12 @@ public class ParkingTicket {
         this.exitTime = exitTime;
     }
 
-    public String getSpotId() {
-        return spotId;
+    public String getVenueId() {
+        return venueId;
     }
 
-    public void setSpotId(String spotId) {
-        this.spotId = spotId;
+    public String getSpotId() {
+        return spotId;
     }
 
     public String getVehicleId() {

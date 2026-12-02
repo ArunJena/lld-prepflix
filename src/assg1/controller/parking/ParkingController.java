@@ -10,12 +10,13 @@ import assg1.strategy.parking.ISpotSelectionStrategy;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 public class ParkingController {
-    private final Map<String, ActiveParking> activeParkingByVehicle = new HashMap<>();
+    private final Map<String, ParkingTicket> vehicleNumerToParkingTicketHM = new HashMap<>();
     private final InMemoryParkingLotRepository parkingLots = InMemoryParkingLotRepository.getInstance();
     private final ISpotSelectionStrategy spotSelectionStrategy;
 
@@ -27,7 +28,7 @@ public class ParkingController {
         if (vehicleNumber == null || vehicleNumber.isBlank()) {
             throw new IllegalArgumentException("Vehicle number is required");
         }
-        if (activeParkingByVehicle.containsKey(vehicleNumber)) {
+        if (vehicleNumerToParkingTicketHM.containsKey(vehicleNumber)) {
             throw new IllegalStateException("Vehicle is already parked: " + vehicleNumber);
         }
 
@@ -43,19 +44,23 @@ public class ParkingController {
         }
 
         ParkingTicket ticket = new ParkingTicket(UUID.randomUUID().toString(), vehicleType,
-                Instant.now(), null, spot.getId(), vehicleNumber);
+                Instant.now(), null, venueId, spot.getId(), vehicleNumber);
         spot.setOccupied(true);
-        activeParkingByVehicle.put(vehicleNumber, new ActiveParking(ticket, spot));
+        vehicleNumerToParkingTicketHM.put(vehicleNumber, ticket);
         return ticket;
     }
 
     public long exit(String vehicleNumber) {
-        ActiveParking parking = activeParkingByVehicle.get(vehicleNumber);
-        if (parking == null) {
+        ParkingTicket ticket = vehicleNumerToParkingTicketHM.get(vehicleNumber);
+        if (ticket == null) {
             throw new IllegalStateException("No active ticket for vehicle: " + vehicleNumber);
         }
 
-        ParkingTicket ticket = parking.ticket();
+        ParkingLot parkingLot = parkingLots.findByVenueId(ticket.getVenueId());
+        ParkingSpot spot = Arrays.stream(parkingLot.getParkingSpots())
+                .filter(candidate -> candidate != null && ticket.getSpotId().equals(candidate.getId()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("Missing assigned spot: " + ticket.getSpotId()));
         Instant exitTime = Instant.now();
         Duration duration = Duration.between(ticket.getEntryTime(), exitTime);
         long hours = duration.toHours();
@@ -68,10 +73,9 @@ public class ParkingController {
         };
 
         ticket.setExitTime(exitTime);
-        parking.spot().setOccupied(false);
-        activeParkingByVehicle.remove(vehicleNumber);
+        spot.setOccupied(false);
+        vehicleNumerToParkingTicketHM.remove(vehicleNumber);
         return hours * hourlyRate;
     }
 
-    private record ActiveParking(ParkingTicket ticket, ParkingSpot spot) {}
 }
