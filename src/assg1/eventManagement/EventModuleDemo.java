@@ -1,5 +1,6 @@
 package assg1.eventManagement;
 
+import assg1.common.enums.USER_TYPE;
 import assg1.eventManagement.entities.Event;
 import assg1.eventManagement.entities.Show;
 import assg1.common.entities.User;
@@ -13,8 +14,8 @@ public class EventModuleDemo {
         EventController eventController = new EventController();
         Event event1 = new Event("1", "A");
         Event event2 = new Event("2", "B");
-        User user1 = new User("u1", "John", false);
-        User user2 = new User("u2", "Doe", true);
+        User user1 = new User("u1", "John", USER_TYPE.ORGANIZER);
+        User user2 = new User("u2", "Doe", USER_TYPE.ATTENDEE);
         String venueId1 = eventController.createVenue(100, user1);
         String venueId2 = eventController.createVenue(3, user2);
 

@@ -4,13 +4,13 @@ public class Seat {
     private String id;
     private String seatNumber;
     private String hallId;
-    private String VenueId;
+    private String venueId;
 
     public Seat(String id, String seatNumber, String hallId, String venueId, boolean isBooked) {
         this.id = id;
         this.seatNumber = seatNumber;
         this.hallId = hallId;
-        VenueId = venueId;
+        this.venueId = venueId;
     }
 
     public String getId() {
@@ -38,10 +38,10 @@ public class Seat {
     }
 
     public String getVenueId() {
-        return VenueId;
+        return this.venueId;
     }
 
     public void setVenueId(String venueId) {
-        VenueId = venueId;
+        this.venueId = venueId;
     }
 }

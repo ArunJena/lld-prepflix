@@ -2,13 +2,13 @@ package assg1.eventManagement.entities;
 
 import java.util.List;
 
-public class Ticket {
+public class ShowTicket {
     String id;
     String showId;
     String userId;
     List<String> selectedSeatNumbers;
 
-    public Ticket(String id, String showId, String userId, List<String> selectedSeatNumbers) {
+    public ShowTicket(String id, String showId, String userId, List<String> selectedSeatNumbers) {
         this.id = id;
         this.showId = showId;
         this.userId = userId;

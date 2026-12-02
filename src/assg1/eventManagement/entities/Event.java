@@ -1,8 +1,19 @@
 package assg1.eventManagement.entities;
 
+import java.util.List;
+
 public class Event {
     String id;
     String name;
+    List<Show> shows;
+
+    public List<Show> getShows() {
+        return shows;
+    }
+
+    public void setShows(List<Show> shows) {
+        this.shows = shows;
+    }
 
     public Event(String id, String name) {
         this.id = id;
@@ -23,5 +34,9 @@ public class Event {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void addShow(Show show){
+        this.shows.add(show);
     }
 }

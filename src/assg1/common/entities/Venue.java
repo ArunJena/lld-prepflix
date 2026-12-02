@@ -1,10 +1,13 @@
-package assg1.eventManagement.entities;
+package assg1.common.entities;
+
+import assg1.eventManagement.entities.Hall;
 
 import java.util.List;
 
 public class Venue {
-    String id;
-    List<Hall> halls;
+    private String id;
+    private List<Hall> halls;
+    private ParkingLot parkingLot;
 
     public Venue(String id, List<Hall> halls) {
         this.id = id;

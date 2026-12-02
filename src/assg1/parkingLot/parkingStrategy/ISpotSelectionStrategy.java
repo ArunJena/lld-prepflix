@@ -1,6 +1,6 @@
 package assg1.parkingLot.parkingStrategy;
 
-import assg1.parkingLot.entities.ParkingLot;
+import assg1.common.entities.ParkingLot;
 import assg1.parkingLot.entities.ParkingSpot;
 import assg1.parkingLot.VEHICLE_TYPE;
 

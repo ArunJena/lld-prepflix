@@ -1,10 +1,12 @@
-package assg1.parkingLot.entities;
+package assg1.common.entities;
 
 import assg1.parkingLot.Config;
 import assg1.parkingLot.VEHICLE_TYPE;
+import assg1.parkingLot.entities.ParkingSpot;
 
 public class ParkingLot {
     private ParkingSpot[] parkingSpots;
+    private String venueId;
 
     public ParkingLot() {
         parkingSpots = new ParkingSpot[Config.TWO_WHEELER_SPOTS + Config.FOUR_WHEELER_SPOTS];

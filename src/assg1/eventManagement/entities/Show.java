@@ -1,6 +1,7 @@
 package assg1.eventManagement.entities;
 
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -12,6 +13,7 @@ public class Show {
     private Instant startTime;
     private Instant endTime;
     private Set<String> bookedSeatNumbers = new HashSet<>();
+    private HashMap<String, String> seatNumberToUserIdHashMap = new HashMap<>();
 
     public Show(String id, String venueId, String hallId, String eventId, Instant startTime, Instant endTime, Set<String> bookedSeatNumbers) {
         this.id = id;

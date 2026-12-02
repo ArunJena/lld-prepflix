@@ -1,14 +1,16 @@
 package assg1.common.entities;
 
+import assg1.common.enums.USER_TYPE;
+
 public class User {
     private String id;
     private String name;
-    private boolean isOrganizer;
+    private USER_TYPE userType;
 
-    public User(String id, String name, boolean isOrganizer) {
+    public User(String id, String name, USER_TYPE userType) {
         this.id = id;
         this.name = name;
-        this.isOrganizer = isOrganizer;
+        this.userType = userType;
     }
 
     public String getId() {
@@ -27,11 +29,11 @@ public class User {
         this.name = name;
     }
 
-    public boolean isOrganizer() {
-        return isOrganizer;
+    public USER_TYPE userType() {
+        return userType;
     }
 
-    public void setOrganizer(boolean organizer) {
-        isOrganizer = organizer;
+    public void setUserType(USER_TYPE userType) {
+        this.userType = userType;
     }
 }

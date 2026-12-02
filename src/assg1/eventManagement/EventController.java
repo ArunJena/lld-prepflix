@@ -1,6 +1,7 @@
 package assg1.eventManagement;
 
 import assg1.common.entities.User;
+import assg1.common.entities.Venue;
 import assg1.eventManagement.entities.*;
 import assg1.eventManagement.repositories.InMemoryShowRepositories;
 
@@ -78,7 +79,7 @@ public class EventController {
                 .toList();
     }
 
-    public Ticket reserveSeats(String showId, User user){
+    public ShowTicket reserveSeats(String showId, User user){
         //get available seats
         Show show = inMemoryShowRepositories.findById(showId).orElseThrow();
         List<String> availableSeatNumbers = new ArrayList<>();
@@ -115,7 +116,7 @@ public class EventController {
         for(String selectedSeatNumber: selectedSeatNumbers){
             show.getBookedSeatNumbers().add(selectedSeatNumber);
         }
-        Ticket ticket = new Ticket(UUID.randomUUID().toString(), showId, user.getId(), selectedSeatNumbers);
+        ShowTicket ticket = new ShowTicket(UUID.randomUUID().toString(), showId, user.getId(), selectedSeatNumbers);
         System.out.println("Ticket booked with ticketId: "+ ticket.getId());
         return ticket;
     }
